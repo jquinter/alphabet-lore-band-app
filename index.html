@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabet Lore IPA Band - ¡A tocar po! 🎶</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="stars-container"></div>
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel main-header">
+            <div class="header-logo">
+                <i class="fa-solid fa-music logo-icon pulse"></i>
+                <div>
+                    <h1>Alphabet Lore IPA Band</h1>
+                    <p class="subtitle">¡Acomoda tu ritmo y crea tu mezcla bacán! 🇨🇱✨</p>
+                </div>
+            </div>
+            
+            <!-- Global Controls -->
+            <div class="header-controls">
+                <!-- Recording indicators -->
+                <div id="recording-status" class="recording-badge hidden">
+                    <span class="rec-dot"></span> GRABANDO
+                </div>
+                <div id="playback-status" class="playback-badge hidden">
+                    <i class="fa-solid fa-play"></i> REPRODUCIENDO GRABACIÓN
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-stop" class="btn btn-danger" title="Detener todos los sonidos">
+                        <i class="fa-solid fa-square"></i> <span>Parar Todo</span>
+                    </button>
+                    <button id="btn-random" class="btn btn-primary" title="Activa personajes al azar">
+                        <i class="fa-solid fa-shuffle"></i> <span>Mezcla Loca</span>
+                    </button>
+                    <button id="btn-record" class="btn btn-warning" title="Graba tus clics en tiempo real">
+                        <i class="fa-solid fa-circle"></i> <span>Grabar</span>
+                    </button>
+                    <button id="btn-play-record" class="btn btn-success" disabled title="Toca tu mezcla grabada">
+                        <i class="fa-solid fa-play"></i> <span>Tocar Grabación</span>
+                    </button>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Language Selector -->
+                <div class="language-container">
+                    <i class="fa-solid fa-globe lang-icon"></i>
+                    <select id="language-select" class="lang-select" title="Seleccionar idioma / Select language">
+                        <option value="es" selected>Español</option>
+                        <option value="en">English</option>
+                        <option value="pt">Português</option>
+                        <option value="fr">Français</option>
+                    </select>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Volume / Mute -->
+                <div class="volume-container">
+                    <button id="btn-mute" class="btn-icon" title="Silenciar">
+                        <i id="mute-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.8" class="slider" title="Volumen general">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout: Grid on left/center, visualizer at bottom -->
+        <main class="grid-section">
+            <div id="loading-overlay" class="loading-overlay glass-panel">
+                <div class="spinner"></div>
+                <h2>Cargando los sonidos po, espérate un cachito...</h2>
+                <p id="loading-progress">0% cargado</p>
+            </div>
+            
+            <div id="character-grid" class="character-grid">
+                <!-- Characters will be dynamically rendered here -->
+            </div>
+        </main>
+
+        <!-- Footer / Visualizer Panel -->
+        <footer class="glass-panel main-footer">
+            <div class="footer-info">
+                <h3>Visualizador de Ritmo</h3>
+                <p class="tempo-indicator">Tempo: <span id="current-tempo">149</span> BPM</p>
+            </div>
+            <div class="visualizer-wrapper">
+                <canvas id="visualizer-canvas"></canvas>
+            </div>
+            <div class="footer-credits">
+                <p>Hecho para jugar y aprender • Toca las letras para encender/apagar</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
